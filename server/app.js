@@ -197,7 +197,8 @@ function createApp(db, { distDir } = {}) {
   /* ------------------------------- tracking ------------------------------- */
 
   function verifyTracking(req, res) {
-    const { errors, data } = V.validateTracking(req.body || {});
+    const payload = req.method === 'GET' ? req.query || {} : req.body || {};
+    const { errors, data } = V.validateTracking(payload);
     if (Object.keys(errors).length) {
       res.status(422).json({ error: 'Please correct the highlighted fields.', errors });
       return null;
