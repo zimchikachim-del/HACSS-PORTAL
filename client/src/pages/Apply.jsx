@@ -215,7 +215,7 @@ export default function Apply() {
           {STEP_TITLES.map((t, i) => (
             <li key={t} className="step-item">
               <button type="button" className={i === step ? 'active' : i < step ? 'done' : ''} onClick={() => { if (i < step) setStep(i); }} disabled={i > step}>
-                <span>{i + 1}</span> {t}
+                <span className="n">{i + 1}</span> {t}
               </button>
             </li>
           ))}
