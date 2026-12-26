@@ -487,6 +487,20 @@ function createApp(db, { distDir } = {}) {
     })
   );
 
+  app.get(
+    '/api/parent/students/:id/registration/documents/:docId',
+    auth.requireRole(db, 'parent'),
+    wrap(async (req, res) => {
+      const student = parentStudent(req, res);
+      if (!student) return;
+      const { reg } = registrationView(student);
+      const doc = db.get('SELECT * FROM registration_documents WHERE id = ? AND registration_id = ?', [Number(req.params.docId), reg.id]);
+      if (!doc) return res.status(404).json({ error: 'Document not found.' });
+      auth.audit(db, req.user, 'registration_document_viewed', { applicationId: student.application_id, studentId: student.id, detail: { document_id: doc.id, filename: doc.filename } });
+      streamDocument(res, doc, req.query.download === '1');
+    })
+  );
+
   app.delete('/api/parent/students/:id/registration/documents/:docId', auth.requireRole(db, 'parent'), (req, res) => {
     const student = parentStudent(req, res);
     if (!student) return;
