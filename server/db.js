@@ -11,7 +11,7 @@ const DB_PATH = process.env.DATABASE_PATH || path.join(DATA_DIR, 'hacss.db');
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  role TEXT NOT NULL CHECK (role IN ('admin','parent','student')),
+  role TEXT NOT NULL CHECK (role IN ('admin','teacher','parent','student')),
   username TEXT NOT NULL UNIQUE,
   email TEXT,
   full_name TEXT NOT NULL,
