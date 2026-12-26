@@ -215,7 +215,7 @@ test('HACSS admission → approval → activation → registration → student p
     const actions = detail.data.audit.map((a) => a.action);
     assert.ok(actions.includes('application_approved'));
     assert.ok(actions.includes('application_status_rejected'));
-    assert.ok(actions.includes('application_under_review'));
+    assert.ok(actions.includes('application_status_under_review'));
   });
 
   await t.test('inactive accounts cannot sign in before activation', async () => {
