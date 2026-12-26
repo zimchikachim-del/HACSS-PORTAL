@@ -242,7 +242,7 @@ function createApp(db, { distDir } = {}) {
               ? 'Please respond to the information request by contacting the Admissions Office with your reference number.'
               : 'Your application is being processed. Check back later for updates.',
       updates: notifications,
-      acknowledgement_path: `/api/track/acknowledgement?ref=${encodeURIComponent(application.ref)}&dob=${encodeURIComponent(application.dob)}&email=${encodeURIComponent(application.parent_email)}`
+      acknowledgement_path: `/api/track/acknowledgement?ref=${encodeURIComponent(application.ref)}&dob=${encodeURIComponent(application.dob)}&parent_email=${encodeURIComponent(application.parent_email)}`
     });
   });
 

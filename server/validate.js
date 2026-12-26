@@ -123,7 +123,7 @@ function validateTracking(body) {
   const errors = {};
   const ref = str(body.ref).toUpperCase();
   const dob = str(body.dob);
-  const parent_email = str(body.parent_email).toLowerCase();
+  const parent_email = str(body.parent_email || body.email).toLowerCase();
   if (ref.length < 6 || ref.length > 40) errors.ref = 'Enter the application reference number.';
   if (!isIsoDate(dob)) errors.dob = 'Enter the student\'s date of birth (YYYY-MM-DD).';
   if (!isEmail(parent_email)) errors.parent_email = 'Enter the email address used on the application.';

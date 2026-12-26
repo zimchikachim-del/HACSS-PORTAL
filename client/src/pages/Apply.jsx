@@ -152,7 +152,7 @@ export default function Apply() {
   };
 
   if (result) {
-    const ackUrl = `/api/track/acknowledgement?ref=${encodeURIComponent(result.ref)}&dob=${encodeURIComponent(result.dob)}&email=${encodeURIComponent(result.parent_email)}`;
+    const ackUrl = `/api/track/acknowledgement?ref=${encodeURIComponent(result.ref)}&dob=${encodeURIComponent(result.dob)}&parent_email=${encodeURIComponent(result.parent_email)}`;
     return (
       <SiteLayout>
         <main className="page-narrow" style={{ padding: '2rem 1rem 3rem' }}>
