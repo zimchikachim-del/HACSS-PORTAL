@@ -79,9 +79,9 @@ test('HACSS admission → approval → activation → registration → student p
   const db = openDb(path.join(dir, 'test.db'));
   const { app } = createApp(db, { distDir: path.join(dir, 'dist') });
   const server = await new Promise((resolve) => {
-    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+    const s = app.listen(0, '0.0.0.0', () => resolve(s));
   });
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const base = `http://0.0.0.0:${server.address().port}`;
   t.after(() => {
     server.close();
     try { db.close(); } catch { /* ignore */ }
